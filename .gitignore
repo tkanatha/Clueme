@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.local
+.next/
+.vercel/
+*.log
+.DS_Store
+.claude/settings.json
+.mcp.json
+.mcp-npx-cache/
+.mcp-tools/
+.claude:settings.json
