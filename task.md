@@ -2,23 +2,23 @@
 
 This checklist serves as the roadmap for code execution in Claude Code. Track progress by checking off tasks as they are implemented.
 
-## Milestone 1: Database Schema & Vector Search Foundation
-- [ ] Create `schema.sql` containing the Postgres table structures:
-  - [ ] `brands` table
-  - [ ] `brand_users` table
-  - [ ] `skus` table
-  - [ ] `manuals` table
-  - [ ] `manual_chunks` table (incorporate `pgvector` extension and 1536-dimension column)
-  - [ ] `product_instances` table
-  - [ ] `queries` table
-  - [ ] `consumer_wallets` table
-- [ ] Add performance indexes on lookup columns:
-  - [ ] `idx_manual_chunks_manual_id`
-  - [ ] `idx_product_instances_sku_id`
-  - [ ] `idx_queries_product_instance_id`
-- [ ] Create the Postgres `match_chunks` vector similarity database function.
-- [ ] Initialize the Supabase project, run the SQL schema, and configure Auth/Storage policies.
-- [ ] Create a seeding script to populate database with demo brands (Halden, Brava, Lumi, Ferra, Norske) and their initial SKUs/manual configurations.
+## Milestone 1: Database Schema & Vector Search Foundation — COMPLETE
+- [x] Create `schema.sql` containing the Postgres table structures:
+  - [x] `brands` table
+  - [x] `brand_users` table
+  - [x] `skus` table
+  - [x] `manuals` table
+  - [x] `manual_chunks` table (incorporate `pgvector` extension and 1536-dimension column)
+  - [x] `product_instances` table (manual_id made NULLABLE for unclaimed brands)
+  - [x] `queries` table
+  - [x] `consumer_wallets` table
+- [x] Add performance indexes on lookup columns:
+  - [x] `idx_manual_chunks_manual_id`
+  - [x] `idx_product_instances_sku_id`
+  - [x] `idx_queries_product_instance_id`
+- [x] Create the Postgres `match_chunks` vector similarity database function.
+- [x] Initialize the Supabase project, run the SQL schema, and configure Auth/Storage policies. (RLS enabled per-table + grants; row policies deferred to Milestone 4 with auth. Storage buckets `pdfs`/`logos` created.)
+- [x] Create a seeding script to populate database with demo brands (Halden, Brava, Lumi, Ferra, Norske) and their initial SKUs/manual configurations.
 
 ## Milestone 2a: PDF Ingestion & Embedding Pipeline
 - [ ] Implement Next.js upload API / Server Action for brand rep uploads.
