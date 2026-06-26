@@ -20,14 +20,14 @@ This checklist serves as the roadmap for code execution in Claude Code. Track pr
 - [x] Initialize the Supabase project, run the SQL schema, and configure Auth/Storage policies. (RLS enabled per-table + grants; row policies deferred to Milestone 4 with auth. Storage buckets `pdfs`/`logos` created.)
 - [x] Create a seeding script to populate database with demo brands (Halden, Brava, Lumi, Ferra, Norske) and their initial SKUs/manual configurations.
 
-## Milestone 2a: PDF Ingestion & Embedding Pipeline
-- [ ] Implement Next.js upload API / Server Action for brand rep uploads.
-- [ ] Build the PDF text extraction module:
-  - [ ] `pdf-parse` implementation for direct text.
-  - [ ] Fallback page-by-page Claude 3.5 Sonnet Vision integration for scanned pages.
-- [ ] Build text chunking utility (500–1000 characters) preserving metadata (page number, section headings).
-- [ ] Write integration logic with OpenAI `text-embedding-3-small` API.
-- [ ] Store chunk objects and embeddings in the `manual_chunks` table.
+## Milestone 2a: PDF Ingestion & Embedding Pipeline — COMPLETE
+- [x] Implement Next.js upload API / Server Action for brand rep uploads. (`app/actions/pdf.ts`)
+- [x] Build the PDF text extraction module: (`lib/pdf/extract.ts`)
+  - [x] `pdf-parse` implementation for direct text. (pinned v1.1.x; v2 ships broken)
+  - [x] Fallback page-by-page Claude Vision integration for scanned pages. (uses Claude's native PDF document input instead of pdfjs-dist rasterisation — no native canvas dep)
+- [x] Build text chunking utility (500–1000 characters) preserving metadata (page number, section headings). (`lib/pdf/chunk.ts`)
+- [x] Write integration logic with OpenAI `text-embedding-3-small` API. (`lib/embeddings/openai.ts`)
+- [x] Store chunk objects and embeddings in the `manual_chunks` table. (`lib/db/chunks.ts`)
 
 ## Milestone 2b: Vector Retrieval & Grounded AI Chat
 - [ ] Write the vector retrieval query calling the `match_chunks` Supabase RPC.

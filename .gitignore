@@ -10,3 +10,5 @@ node_modules/
 .mcp-npx-cache/
 .mcp-tools/
 .claude:settings.json
+.mcp-npx-cache-build/
+tsconfig.tsbuildinfo
